@@ -27,6 +27,9 @@ Exact-match accuracy means **all 7 labels** for a comment were right, a strict m
 
 Best Hamming loss (share of individual labels wrong): **0.05**. Models were also checked with precision, recall, F1-score, specificity and confusion matrices.
 
+## Going further: a deep learning version
+I also built a deep learning model that decides whether a comment is cyberbullying at all. It fine-tunes **BERT** and adds two extra signals from pre-trained transformer models: the comment's **sentiment** (RoBERTa) and its **strongest emotion** (DistilRoBERTa). It came with a Streamlit app where you type a comment and get a verdict.
+
 ## Files
 | File | What's in it |
 |---|---|
@@ -36,7 +39,7 @@ Best Hamming loss (share of individual labels wrong): **0.05**. Models were also
 | `preprocess_data.csv`, `balanced_data_type1.csv`, `balanced_data_type2.csv` | Cleaned and balanced data |
 
 ## Tools
-Python · pandas · scikit-learn · XGBoost · Jupyter
+Python · pandas · scikit-learn · XGBoost · Jupyter · TensorFlow · Hugging Face Transformers (BERT) · Streamlit
 
 ## Data
 M. Hamlett, G. Powell, Y. N. Silva, D. L. Hall. *A Labeled Dataset for Investigating Cyberbullying Content Patterns in Instagram.* ICWSM 2022.
