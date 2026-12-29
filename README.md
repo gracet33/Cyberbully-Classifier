@@ -27,8 +27,20 @@ Exact-match accuracy means **all 7 labels** for a comment were right, a strict m
 
 Best Hamming loss (share of individual labels wrong): **0.05**. Models were also checked with precision, recall, F1-score, specificity and confusion matrices.
 
-## Going further: a deep learning version
-I also built a deep learning model that decides whether a comment is cyberbullying at all. It fine-tunes **BERT** and adds two extra signals from pre-trained transformer models: the comment's **sentiment** (RoBERTa) and its **strongest emotion** (DistilRoBERTa). It came with a Streamlit app where you type a comment and get a verdict.
+## Going further: deep learning (my Master's research)
+My research project asked a yes/no question instead: **is this Instagram comment cyberbullying?** I compared SVM, LightGBM and a fine-tuned **BERT** model, each in three versions: the text alone, text plus the comment's **sentiment** (RoBERTa), and text plus sentiment and its strongest **emotion** (DistilRoBERTa).
+
+| Model | Accuracy | F1 | Precision | Recall |
+|---|---|---|---|---|
+| SVM, text + sentiment + emotion | 88% | 0.75 | 0.81 | 0.70 |
+| LightGBM, text + sentiment + emotion | 88% | 0.75 | 0.76 | 0.74 |
+| **BERT, text + sentiment** | **90%** | **0.78** | 0.75 | **0.82** |
+
+- **BERT did best**, even on a fairly small dataset, catching 82% of bullying comments.
+- **Adding sentiment helped every model.** Adding emotion helped SVM and LightGBM, but made BERT flag too many harmless comments (recall up, precision down).
+- **Tested on fresh data:** I scraped recent comments from 31 Instagram accounts, hand-labelled a sample, and the model scored 85% accuracy on it.
+- Instagram-specific clean-up: kept @mentions as a special token, turned emojis into words and handled Instagram hashtags and slang.
+- Built a Streamlit app where you type a comment and get a verdict.
 
 ## Files
 | File | What's in it |
@@ -39,7 +51,7 @@ I also built a deep learning model that decides whether a comment is cyberbullyi
 | `preprocess_data.csv`, `balanced_data_type1.csv`, `balanced_data_type2.csv` | Cleaned and balanced data |
 
 ## Tools
-Python · pandas · scikit-learn · XGBoost · Jupyter · TensorFlow · Hugging Face Transformers (BERT) · Streamlit
+Python · pandas · scikit-learn · XGBoost · Jupyter · TensorFlow · Hugging Face Transformers (BERT) · LightGBM · Streamlit
 
 ## Data
 M. Hamlett, G. Powell, Y. N. Silva, D. L. Hall. *A Labeled Dataset for Investigating Cyberbullying Content Patterns in Instagram.* ICWSM 2022.
